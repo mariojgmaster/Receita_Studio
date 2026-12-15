@@ -73,3 +73,9 @@ Validação: 40 testes Node (30 anteriores + 10 novos), sintaxe JS e transpile T
 ## v0.3.0-alpha.2 — Canvas Refinement
 
 Seleção inteira alinhada à página por padrão, modo de alinhamento entre objetos, guias relativas centrais/laterais com cotas em mm, edição de texto por duplo clique (inclusive conteúdo vinculado), e diagnóstico de preflight por objeto. Abra uma receita pelo Canvas Core, salve e confira a prévia. Para listas, edite um item por linha; Ctrl+Enter aplica, Esc cancela. Consulte `specs/14-canvas-refinement.md`.
+
+## v0.3.0-alpha.3 — Canvas Refinement II
+
+Homologação alpha.2: 9/12 aprovados; texto livre/vinculado por duplo clique e histórico de texto pendentes. O gesto agora reconhece o ID estável do objeto após dois cliques completos, independentemente da reconstrução do SVG. Enter ou **Editar texto** nas propriedades são alternativas. Ctrl+Enter aplica; Esc cancela; Ctrl+Z/Ctrl+Shift+Z após aplicar atuam no histórico de cena. Alt durante arraste ativa encaixe de bordas e centros de outros objetos; a referência sob o cursor tem prioridade dentro da tolerância (6 px de captura/9 px de liberação). O checkbox de snap desliga os encaixes; setas mantêm ajuste livre.
+
+52 testes Node passaram e cinco cenários de interação Chromium isolado passaram usando módulos reais e API simulada (`tests/browser-canvas.py`, Playwright Python opcional). Não substitui teste local completo com servidor, React e PDF. Veja `specs/15-canvas-refinement-ii.md`.

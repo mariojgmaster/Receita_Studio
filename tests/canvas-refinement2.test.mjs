@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {clickSequence,isEditableText} from '../public/canvas-core/interaction.mjs';
+import {snap} from '../public/canvas-core/geometry.mjs';
+const click=(id,time,x=20,y=40)=>({id,time,x,y});
+test('HOM-08: same stable object and nearby completed clicks activate once',()=>{const a=clickSequence(null,click('a',100));assert.equal(a.activate,null);const b=clickSequence(a.previous,click('a',200,23,42));assert.equal(b.activate,'a');assert.equal(b.previous,null);assert.equal(clickSequence(b.previous,click('a',220)).activate,null)});
+test('HOM-08: different objects, delayed clicks, movement and cancellation do not activate',()=>{const a=click('a',100);for(const b of [click('b',120),click('a',551),click('a',200,27,40),click('a',50),null])assert.equal(clickSequence(a,b).activate,null);assert.equal(clickSequence(a,null).previous,null)});
+test('HOM-08: locks and automatic labels prevent editing, bound and free text allowed',()=>{const n={kind:'text',locks:{content:false}};assert.equal(isEditableText(n),true);assert.equal(isEditableText({...n,binding:{field:'title'}}),true);for(const role of ['category','footer','pageNumber'])assert.equal(isEditableText({...n,role}),false);assert.equal(isEditableText({...n,locks:{content:true}}),false);assert.equal(isEditableText({...n,kind:'image'}),false)});
+const t=(x,y=60)=>({xMm:x,yMm:y,widthMm:10,heightMm:10,rotationDeg:0});
+const opt={widthMm:200,heightMm:300,nodes:[{id:'ref',transform:t(50,100)},{id:'other',transform:t(51,200)}],selectedIds:['moving'],alt:true,referenceId:'ref',relativeThreshold:6,relativeRelease:9};
+test('HOM-10: hovered relative target wins within capture distance, independently of zoom',()=>{for(const scale of [2,4,8]){const r=snap(t(50+5/scale),{...opt,scale});assert.ok(Math.abs(r.transform.xMm-50)<1e-8);assert.equal(r.guides.find(g=>g.axis==='x').target,'ref')}});
+test('HOM-10: hysteresis, release Alt, and disabled snapping',()=>{const o={...opt,nodes:[opt.nodes[0]],scale:4};const first=snap(t(51),o),held=snap(t(52),{...o,previous:first.state});assert.equal(first.transform.xMm,50);assert.equal(held.transform.xMm,50);const released=snap(t(52.5),{...o,previous:first.state});assert.equal(released.transform.xMm,52.5);assert.equal(snap(t(51),{...o,alt:false,previous:first.state}).transform.xMm,51);assert.equal(snap(t(51),{...o,enabled:false,previous:first.state}).transform.xMm,51)});

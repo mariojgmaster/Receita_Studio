@@ -64,3 +64,5 @@ Estado de referência: ZIP v0.2.0-alpha.1. Todos os itens são **obrigatórios**
 
 ### Refinamentos da homologação
 ALG-01/05/08: aplicar HOM-01, HOM-04 e HOM-05 de `12-homologacao-canvas.md`.
+
+**Refinamento de ALG-01/ALG-05:** veja HOM-10 em `15-canvas-refinement-ii.md`: encaixe relativo com prioridade para referência sob o cursor, captura/liberação em pixels de tela e linha ativa sólida.

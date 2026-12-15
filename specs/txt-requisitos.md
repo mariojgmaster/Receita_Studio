@@ -67,3 +67,5 @@ Estado de referência: ZIP v0.2.0-alpha.1. Todos os itens são **obrigatórios**
 **Base:** Não localizado · **Fase:** 2
 
 **Aceite:** Editar texto, arco/raio, orientação e espaçamento; exportar texto ou vetor fiel, avisando eventual conversão.
+
+**Refinamento de TXT-01:** HOM-08 em `15-canvas-refinement-ii.md` especifica reconhecimento por ID de objeto, edição via Enter e histórico transacional. Formatação parcial permanece pendente.
