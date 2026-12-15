@@ -1,4 +1,4 @@
-# Receita Studio Pro — 0.2.0-alpha.3
+# Receita Studio Pro — 0.3.0-alpha.1
 
 Evolução incremental do Studio editorial: React/TypeScript, Konva, backend Node.js 22, SQLite, processamento de imagens e impressão gráfica. **Alpha para homologação**, não substitui a versão estável até aprovação.
 
@@ -57,3 +57,15 @@ Copie `.env.example` para `.env` e execute `docker compose up --build`. A porta 
 
 ## Revisão de homologação Canvas Lab
 Seleção direcional, destaque Shift/Alt, alças coletivas, rotação magnética de 45° e ajuste fino por setas. Consulte `specs/12-homologacao-canvas.md` para critérios e limites.
+
+## v0.3.0-alpha.1 — Canvas Core (integração incremental)
+
+A homologação manual da alpha.3 foi aprovada pelo usuário. O laboratório `/canvas-lab` permanece intacto. Agora, no Studio React, selecione uma receita e clique **Edição livre**; no editor clássico, clique **Canvas Core**. O mesmo adaptador SVG da alpha.3 foi reaproveitado numa rota de edição persistente, enquanto a integração nativa React/Konva permanece pendente. Sem build NPM, execute `node server.mjs` e abra `/legacy`.
+
+- Conversão opt-in de uma receita: mede título, metadados, foto, colunas, dica e rodapé da prévia HTML. A aparência pode variar (tipografia, espaçamentos, texturas, sobreposições e formas); revise a prévia antes de salvar. Páginas com `free` ou `elements` antigos ainda não são convertidas automaticamente.
+- Salvar página ativa o campo `scene` no SQLite sem substituir a receita nem o layout anterior; reset explícito restaura o motor editorial. Backups incluem as cenas. Alterações de texto no cadastro continuam vinculadas. A gravação por página compara uma revisão para detectar alterações concorrentes nessa rota.
+- Prévia HTML e pipeline de PDF leem a cena salva; erros de geometria/conteúdo obrigatório, imagem ausente e divergência de formato bloqueiam o preflight. Sobreposição decorativa e extravasamento de fotos são permitidos; relatório completo de colisões, sangria de imagens e homologação PDF ainda pendentes.
+- O editor inclui alinhamento, distribuição, inserção de texto/forma/imagem do acervo, duplicação de elementos não vinculados, exclusão protegida, visibilidade, ordem e bloqueios. Salvar é manual nesta rota, com aviso ao sair sem gravar. Alterações de layout legado em lote não substituem cenas salvas.
+- Para páginas com cena, ajuste imagens pelo Canvas Core; novos arquivos podem ser adicionados ao acervo pelo Studio. A edição das demais páginas continua no editor anterior. Não execute versões diferentes sobre o mesmo diretório de dados.
+
+Validação: 40 testes Node (30 anteriores + 10 novos), sintaxe JS e transpile TSX sem dependências. Não equivale a typecheck/build completo. NPM retornou EAI_AGAIN e Chromium headless não concluiu em tempo limite; não houve homologação do navegador nem PDF integral. Não considere o Canvas Core concluído. Consulte `specs/13-canvas-integration.md`.

@@ -1,7 +1,7 @@
 export type Box={x:number;y:number;w:number;h:number;rotation?:number;z?:number;opacity?:number;locked?:boolean};
 export type Element=Box&{id:string;type:'text'|'rect';text?:string;color:string;fontSize?:number};
 export type Asset={id:string;file:string;title:string;source:string;author?:string;license?:string;sourceUrl?:string};
-export type Page={id:string;type:string;title:string;category?:string;layout?:string;image?:string;position?:number;zoom?:number;ingredients?:string[];steps?:string[];yield?:string;time?:string;tip?:string;subtitle?:string;text?:string;mealIds?:string[];free?:Record<string,Box>;design?:Record<string,string|number>;elements?:Element[]};
+export type Page={scene?:unknown;id:string;type:string;title:string;category?:string;layout?:string;image?:string;position?:number;zoom?:number;ingredients?:string[];steps?:string[];yield?:string;time?:string;tip?:string;subtitle?:string;text?:string;mealIds?:string[];free?:Record<string,Box>;design?:Record<string,string|number>;elements?:Element[]};
 export type Meal={id:string;title:string;main:string;sides:string[];dessert:string;note?:string};
 export type Book={id:string;title:string;pages:Page[];assets:Asset[];meals:Meal[];theme:Record<string,string|boolean>;format:{preset:string;width:number;height:number};exportOptions?:Record<string,unknown>};
 export type Stock={provider:string;id:string;title:string;thumb:string;author:string;license:string;sourceUrl:string;width?:number;height?:number};
