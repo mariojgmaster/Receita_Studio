@@ -1,6 +1,10 @@
-# Receita Studio Pro — 0.2.0-alpha.1
+# Receita Studio Pro — 0.2.0-alpha.2
 
 Evolução incremental do Studio editorial: React/TypeScript, Konva, backend Node.js 22, SQLite, processamento de imagens e impressão gráfica. **Alpha para homologação**, não substitui a versão estável até aprovação.
+
+## Foundation — laboratório do novo núcleo gráfico
+
+Acesse **http://localhost:3000/canvas-lab** após `npm start` (ou `node server.mjs`, sem instalar dependências NPM). O laboratório utiliza SVG/DOM como adaptador de diagnóstico temporário, não substitui React/Konva nem altera o editor de produção. Teste a foto de 260 mm em A4, seleção independente de texto/forma/foto, oito alças, rotação, guias da página e Alt para alvos relativos, zoom/pan e undo. Pode carregar as receitas do primeiro livro em modo somente leitura e baixar a cena de teste em JSON; nenhum ajuste é salvo no projeto. O modelo de cena trabalha em mm e a migração é somente uma prévia preservando a origem; materialização fiel dos seis templates e exportação de cenas ainda pendentes. Veja `specs/11-foundation-evidence.md`.
 
 ## Windows (local)
 
