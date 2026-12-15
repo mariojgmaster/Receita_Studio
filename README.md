@@ -1,29 +1,52 @@
-# Receita Studio
+# Receita Studio Pro — 0.2.0-alpha.1
 
-Editor editorial de livros de receitas • Node.js 22+ • HTML/CSS/JavaScript sem dependências NPM.
+Evolução incremental do Studio editorial: React/TypeScript, Konva, backend Node.js 22, SQLite, processamento de imagens e impressão gráfica. **Alpha para homologação**, não substitui a versão estável até aprovação.
 
-## Executar (Windows/Linux/macOS)
+## Windows (local)
 
-Instale Node.js 22+ e Chrome/Chromium/Edge. Na raiz:
+1. Instale Node.js 22+, Chrome/Chromium/Edge e, para conversão e compressão gráfica, Ghostscript.
+2. Descompacte o pacote em uma pasta nova. Guarde um backup JSON do livro e uma cópia da pasta `data` da instalação anterior. Não execute versões diferentes sobre os mesmos dados simultaneamente.
+3. Execute `INICIAR.cmd`, ou no terminal:
 
-```bash
+```powershell
+npm install
+npm run build
 npm start
 ```
 
-No Windows, também é possível executar `INICIAR.cmd`. Abra http://127.0.0.1:3000. `CHROME_PATH` permite indicar o executável do navegador. Exemplo PowerShell: `$env:CHROME_PATH='C:\Program Files\Google\Chrome\Application\chrome.exe'`.
+Abra http://localhost:3000. O editor anterior continua em http://localhost:3000/legacy, e pode ser usado sem dependências NPM (`node server.mjs`).
 
-A edição funciona localmente, com persistência JSON no diretório `data/`, criado automaticamente. A distribuição inicial com `seed/book.json` e `seed/assets/` importa as 48 receitas e as 12 combinações no primeiro start. O código público não precisa conter a dedicatória privada nem os arquivos de imagens. Sem seed, o Studio cria um livro vazio. Use Backup/Importar para transportar projetos com imagens entre instalações.
+Se quiser migrar os dados existentes, copie **toda** a pasta `data` da v0.1.0 antes de iniciar a nova instalação. O SQLite importa os JSONs antigos uma única vez, mantendo os arquivos originais. O backup JSON v1 com imagens incorporadas também pode ser importado. JSON estrutural sem imagens só funciona se os arquivos referenciados já estiverem no acervo local. O ZIP completo traz o livro inicial; o repositório público não traz o livro pessoal.
 
-## Recursos
-- Vários livros, criação, duplicação, exclusão e backup completo.
-- Editor de receitas, dedicatória, capa, contracapa, capítulos, textos, índice, cardápios e pratos feitos; reordenação, duplicação e exclusão.
-- Seis layouts, três temas, ajustes de cor, tipografia, textura e imagens.
-- Acervo local, upload JPG/PNG/WebP até 12 MB; busca Wikimedia Commons sem API key, requer internet. São selecionadas licenças livres suportadas. Confira autoria/licença no site original; créditos ficam na página de impressão.
-- Pratos vinculados às receitas, sugestões baseadas nos capítulos (não são sugestões nutricionais nem IA generativa).
-- Formatos A4, A5, original e customizado; prévia HTML e PDF pelo mesmo renderer; exportação bloqueada em caso de overflow ou referências ausentes. Layouts mais compactos ou papel maior podem ser necessários para receitas extensas.
+## Configuração
 
-## Segurança e limites
-Aplicação local, bind padrão 127.0.0.1, sem login. Não exponha publicamente sem autenticação, autorização, isolamento de armazenamento, quotas, HTTPS, backup e revisão de segurança. `HOST`, `PORT`, `STUDIO_DATA` e `CHROME_PATH` podem ser configurados. Exportação usa Chromium headless local, um job por processo. Imagens ilustrativas do projeto original não são fotos de receitas efetivamente preparadas. Receitas sem imagem correspondente são mantidas sem imagem em vez de reutilizar fotografia de outro prato.
+Copie `.env.example` para `.env` e configure os valores necessários. Não publique `.env`.
+
+- `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PIXABAY_API_KEY`: chaves obtidas nos portais dos respectivos provedores. Wikimedia não necessita de chave. O backend consulta apenas provedores conhecidos; o arquivo importado mantém metadados de atribuição. Unsplash registra a seleção no endpoint de download e usa as URLs do provedor na pesquisa. Pixabay oferece a resolução disponibilizada por sua API, que pode ser inferior à foto original. Verifique as condições de uso e licenças antes de publicar o livro.
+- `CHROME_PATH`: caminho do executável do navegador, se não detectado.
+- `GS_PATH`: caminho de `gswin64c.exe` (Windows) ou `gs` (Linux/macOS).
+- `ICC_DIR`: pasta local com perfis ICC; o sistema lista arquivos com cabeçalho CMYK válido. Use o perfil fornecido pela gráfica. Nenhum perfil comercial é distribuído neste projeto.
+- `STUDIO_DATA`: diretório persistente, padrão `data`.
+
+## Recursos desta alpha
+
+- React/TypeScript com Konva para seleção, arraste, transformação e controle de posição dos blocos editoriais. Posições normalizadas em porcentagem da página; alterações preservam o conteúdo semântico. Modo editorial anterior e modo livre, camadas, bloqueio, rotação e opacidade; elementos de texto e retângulo.
+- Edição em lote por seleção, capítulo, receitas ou livro inteiro, alterando modelo, tipografia, margem, proporção das colunas e enquadramento da fotografia. Desfazer/restaurar local em memória. Aplicar um modelo sobre uma receita remove seus ajustes de posição livre.
+- Quatro provedores de busca; upload JPEG/PNG/WebP; miniaturas WebP sob demanda; derivados Sharp com qualidade e resolução, sem alterar o original. No PDF, pode-se escolher preservar originais ou gerar derivados. O DPI é um alvo de processamento e não garante resolução efetiva para cada objeto.
+- Persistência SQLite, migração idempotente e compatibilidade com backups v1. Imagens armazenadas separadamente.
+- PDF via Chromium + Ghostscript: RGB nativo ou conversão CMYK com perfil ICC, compressão opcional, sangria de fundo e marcas/caixas de corte via pdf-lib. A sangria atual estende a cor do papel, não extrapola automaticamente imagens de borda. Conferir o documento com a gráfica. Não há certificação PDF/X ou prova de cor.
+- A prévia e o PDF compartilham o renderer HTML. O preflight verifica extravasamento, conteúdo ausente e parte das colisões; não substitui revisão visual. Agrupamento, guias inteligentes, templates salvos, biblioteca de formas avançadas, edição integral de todas as combinações no novo frontend e preflight gráfico completo ainda não estão homologados. O editor clássico continua acessível para as operações anteriores, incluindo edição de combinações existentes.
 
 ## Testes
-`npm test` — regras do renderer e integração HTTP (criação, persistência, upload, backup, importação, validação e exclusão). A homologação visual, a exportação real e a consulta externa ainda precisam ser executadas em um navegador e uma rede sem restrições. Para testes manuais: abra o Studio, troque layouts, edite conteúdo, salve/reabra, exporte PDF e confira as dimensões.
+
+```sh
+npm test
+npm run typecheck
+npm run build
+```
+
+Na sessão de desenvolvimento, 11 testes Node passaram, incluindo migração, preservação de receitas e validação de configurações. A conversão de um PDF de teste para CMYK via Ghostscript foi confirmada por inspeção do conteúdo vetorial. O acesso ao registro npm estava indisponível (DNS); dependências React/Konva/Sharp/pdf-lib não puderam ser instaladas, logo compilação completa, interação real, busca online e exportação integral do Studio não foram homologadas. O Chromium local não concluiu o teste headless. A sintaxe TSX foi verificada por transpileModule (não equivale a typecheck). CI executa build e testes quando houver dependências disponíveis.
+
+## Docker
+
+Copie `.env.example` para `.env` e execute `docker compose up --build`. A porta fica ligada apenas ao loopback no host e os dados em volume. A imagem ainda precisa ser homologada. Não exponha o Studio diretamente à internet: não há autenticação, isolamento por usuário ou gestão de sessões; adicione esses controles antes de uso multiusuário ou VPS pública.

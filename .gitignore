@@ -5,3 +5,5 @@ seed/assets/
 *.pdf
 *.log
 .env
+dist/
+*.sqlite*
