@@ -41,3 +41,5 @@ Foram inspecionados os arquivos do pacote entregue, inclusive código, testes e 
 ## Evolução
 
 Veja `11-foundation-evidence.md` para evidências da alpha.2. Os estados acima continuam representando a auditoria da alpha.1.
+
+- [Revisão de homologação Canvas Lab](12-homologacao-canvas.md) — HOM-01 a HOM-05.

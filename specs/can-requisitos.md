@@ -61,3 +61,6 @@ Estado de referência: ZIP v0.2.0-alpha.1. Todos os itens são **obrigatórios**
 **Base:** Não localizado · **Fase:** 1
 
 **Aceite:** Texto entra em edição; foto entra em recorte; grupo permite seleção interna; Esc encerra sem seleção indevida.
+
+### Refinamentos da homologação
+CAN-01–04 e CAN-08: aplicar HOM-01 a HOM-05 de `12-homologacao-canvas.md`.

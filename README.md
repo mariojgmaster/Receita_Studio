@@ -1,4 +1,4 @@
-# Receita Studio Pro — 0.2.0-alpha.2
+# Receita Studio Pro — 0.2.0-alpha.3
 
 Evolução incremental do Studio editorial: React/TypeScript, Konva, backend Node.js 22, SQLite, processamento de imagens e impressão gráfica. **Alpha para homologação**, não substitui a versão estável até aprovação.
 
@@ -54,3 +54,6 @@ Na sessão de desenvolvimento, 11 testes Node passaram, incluindo migração, pr
 ## Docker
 
 Copie `.env.example` para `.env` e execute `docker compose up --build`. A porta fica ligada apenas ao loopback no host e os dados em volume. A imagem ainda precisa ser homologada. Não exponha o Studio diretamente à internet: não há autenticação, isolamento por usuário ou gestão de sessões; adicione esses controles antes de uso multiusuário ou VPS pública.
+
+## Revisão de homologação Canvas Lab
+Seleção direcional, destaque Shift/Alt, alças coletivas, rotação magnética de 45° e ajuste fino por setas. Consulte `specs/12-homologacao-canvas.md` para critérios e limites.
