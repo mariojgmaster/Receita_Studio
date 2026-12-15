@@ -69,3 +69,7 @@ A homologação manual da alpha.3 foi aprovada pelo usuário. O laboratório `/c
 - Para páginas com cena, ajuste imagens pelo Canvas Core; novos arquivos podem ser adicionados ao acervo pelo Studio. A edição das demais páginas continua no editor anterior. Não execute versões diferentes sobre o mesmo diretório de dados.
 
 Validação: 40 testes Node (30 anteriores + 10 novos), sintaxe JS e transpile TSX sem dependências. Não equivale a typecheck/build completo. NPM retornou EAI_AGAIN e Chromium headless não concluiu em tempo limite; não houve homologação do navegador nem PDF integral. Não considere o Canvas Core concluído. Consulte `specs/13-canvas-integration.md`.
+
+## v0.3.0-alpha.2 — Canvas Refinement
+
+Seleção inteira alinhada à página por padrão, modo de alinhamento entre objetos, guias relativas centrais/laterais com cotas em mm, edição de texto por duplo clique (inclusive conteúdo vinculado), e diagnóstico de preflight por objeto. Abra uma receita pelo Canvas Core, salve e confira a prévia. Para listas, edite um item por linha; Ctrl+Enter aplica, Esc cancela. Consulte `specs/14-canvas-refinement.md`.

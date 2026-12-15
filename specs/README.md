@@ -45,3 +45,5 @@ Veja `11-foundation-evidence.md` para evidências da alpha.2. Os estados acima c
 - [Revisão de homologação Canvas Lab](12-homologacao-canvas.md) — HOM-01 a HOM-05.
 
 - [Integração incremental Canvas Core](13-canvas-integration.md) — INT-01 a INT-08.
+
+- [14 — Revisão de homologação do Canvas Core (HOM-06–09)](14-canvas-refinement.md)
